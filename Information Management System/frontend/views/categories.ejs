@@ -11,7 +11,20 @@
     <main class="main-content">
       <div class="top-bar">
         <h1>Category Management</h1>
-        <button class="btn btn-primary">+ Add Category</button>
+      </div>
+
+      <div style="background: #fff; padding: 20px; border-radius: 8px; max-width: 600px; margin-bottom: 24px;">
+        <form action="/categories" method="POST">
+          <div class="form-group">
+            <label for="cat-name">Category Name</label>
+            <input id="cat-name" name="name" type="text" placeholder="e.g. Electronics" required>
+          </div>
+          <div class="form-group">
+            <label for="cat-desc">Description</label>
+            <input id="cat-desc" name="description" type="text" placeholder="e.g. Gadgets, devices, and peripherals">
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Category</button>
+        </form>
       </div>
 
       <table class="data-table">
@@ -23,22 +36,23 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Electronics</td>
-            <td>Gadgets, devices, and computing peripherals</td>
-            <td>
-              <button class="btn btn-warning">Edit</button>
-              <button class="btn btn-danger">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>Furniture</td>
-            <td>Office desks, chairs, and shelving units</td>
-            <td>
-              <button class="btn btn-warning">Edit</button>
-              <button class="btn btn-danger">Delete</button>
-            </td>
-          </tr>
+          <% if (categories && categories.length > 0) { %>
+            <% categories.forEach((c) => { %>
+              <tr>
+                <td><%= c.name %></td>
+                <td><%= c.description || "-" %></td>
+                <td>
+                  <form action="/categories/delete/<%= c.id %>" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="3">No categories found.</td>
+            </tr>
+          <% } %>
         </tbody>
       </table>
     </main>
